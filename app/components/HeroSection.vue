@@ -8,35 +8,48 @@ interface HeroProps {
 }
 
 withDefaults(defineProps<HeroProps>(), {
-  title: 'TRANSFORME SEU <br/> CORPO E SUA MENTE <br/> COM INTELIGÊNCIA',
+  title: 'Transforme seu corpo e sua mente com inteligência',
   subtitle: 'Treinamento personalizado e produtos de alta performance para alcançar seus objetivos.',
-  ctaText: 'COMEÇAR AGORA',
-  ctaHref: '#',
-  backgroundImage: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCI1jx_Glq3Bdr9rQm_D70mu5hluwUho9fInGb0vhf1k4iV9TpLmP2I5I7PizWn4bK750-Tmmd7HUGZtmXcTAQtpxJ7r9AYLloNXHwE-1XSqjUgCEhAsYIfQLes7DTsidiQGM_S2yjKGDfXnKvNIQ0-dIRYWPiCmODiJMiLHfLBFapwodCu4Xqb4_mkNu3AUz2a0abtN3r5MB-c_2BT2YRpyOVML0lN6nkfAo2rvdRRT2Mcbs51zhYM'
+  ctaText: 'Falar no WhatsApp',
+  ctaHref: '#contact',
+  backgroundImage: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1400&q=80'
 })
 </script>
 
 <template>
-  <!-- BEGIN: Hero Section -->
-  <section class="relative h-[819px] min-h-[600px] flex items-center bg-gray-900 overflow-hidden">
-    <!-- Background Image -->
+  <section class="relative overflow-hidden bg-[#101010]">
     <img
       :src="backgroundImage"
-      alt="Fundo Principal"
-      class="absolute inset-0 w-full h-full object-cover opacity-50 mix-blend-overlay"
+      alt="Pessoa em treinamento"
+      class="absolute inset-0 h-full w-full object-cover opacity-40"
     />
-    <div class="container mx-auto px-6 relative z-10 w-full md:w-1/2">
-      <h1 class="text-5xl md:text-6xl font-extrabold leading-tight mb-6" v-html="title"></h1>
-      <p class="text-lg text-gray-300 mb-8 max-w-lg">
-        {{ subtitle }}
-      </p>
-      <a
-        :href="ctaHref"
-        class="inline-block bg-neon text-black px-8 py-3 rounded-full font-bold text-lg uppercase hover:bg-[#99cc00] transition shadow-[0_0_15px_rgba(179,255,0,0.4)]"
-      >
-        {{ ctaText }}
-      </a>
+    <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-black/40" />
+
+    <div class="relative z-10 mx-auto flex min-h-[460px] max-w-7xl items-end px-4 pb-12 pt-20 sm:px-6 lg:px-8">
+      <div class="max-w-xl">
+        <p class="mb-4 text-[10px] font-bold uppercase tracking-[0.32em] text-neon">Performance & rotina</p>
+        <h1 class="text-4xl font-black uppercase leading-[0.95] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
+          <span class="block">{{ title.split(' ').slice(0, 5).join(' ') }}</span>
+          <span class="mt-1 block text-neon">{{ title.split(' ').slice(5).join(' ') }}</span>
+        </h1>
+        <p class="mt-5 max-w-md text-sm text-gray-200 sm:text-base">
+          {{ subtitle }}
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a
+            :href="ctaHref"
+            class="inline-flex rounded-full bg-neon px-5 py-3 text-xs font-black uppercase tracking-[0.16em] text-black transition hover:bg-[#99cc00]"
+          >
+            {{ ctaText }}
+          </a>
+          <a
+            href="#servicos"
+            class="inline-flex rounded-full border border-white/20 bg-white/5 px-5 py-3 text-xs font-black uppercase tracking-[0.16em] text-white transition hover:border-neon hover:text-neon"
+          >
+            Conhecer serviços
+          </a>
+        </div>
+      </div>
     </div>
   </section>
-  <!-- END: Hero Section -->
 </template>

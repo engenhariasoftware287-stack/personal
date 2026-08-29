@@ -1,162 +1,107 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import ShopHeader from './shop/ShopHeader.vue'
-import ShopSidebar from './shop/ShopSidebar.vue'
-import ShopProductGrid from './shop/ShopProductGrid.vue'
-import type { ShopProduct } from './shop/ShopProductCard.vue'
+import { computed, ref } from 'vue'
+import { buildWhatsAppUrl } from '~/data/config'
+import { productCategories, products } from '~/data/products'
 
-const allProducts = ref<ShopProduct[]>([
-  {
-    id: 1,
-    name: 'Whey Protein Isolado Pro (900g)',
-    price: 35.0,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDUikxdG5UxdZoJcKoG7HysiOetTSzpClX5i0V_eK6N6iC4DpI002xYti0eGR8vUH7xiKTpcPw-njZPq6OgttsKz51h96fg_dG0pWyIGZqD_jhrWo632GRBgWGT-rRKm39wyot6xmIiEv1mUJhiJyFjTRp8fp0h_m2aldoqx8GaXO3rj385_nJQ4YIVQEPzsFv_URIobswFn5kAdQKKtaufReuwivYXeRBVzyOpqn0NNRLwBeISatSi',
-    category: 'supplements',
-    sizes: []
-  },
-  {
-    id: 2,
-    name: 'Camiseta Tech Performance Masculina',
-    price: 45.0,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBCkvSOO7DIj-oh3rZ8A--DB16B0Zz740lZzNmuQCe7bGVS7tNAkRmb6Vy1-oaQs74GwH77miy_u-8LpdysmOGR51ca9bJlIo8AP-VFSA2F82x3eic0wvHq9EjmwakEbqC2VsQKawKRSebgjaowUL3Z4NyV4vwQVi_sUvRRGcNovVjd2bZizKlKEznYoI0NLzTcG2leYiyku5yTH1Ukw4nvfkdXoYzr80KijO7dKJYoVjBCVXaDAxc-',
-    category: 'clothing',
-    sizes: ['M', 'G', 'GG']
-  },
-  {
-    id: 3,
-    name: 'Kit de Elásticos de Resistência (5 Peças)',
-    price: 25.0,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuASzpezlukin9jWLzLhUQl255DgzSV9CCiTztbJZpligVr1YISyKqgCuOzBsi6S2xf3MUoD4jEdQYlLB5z6WqPhOZdK2tO1m1Rm2GFf1E2_serB4k2v9zDETOKyOP9Pes9pCWEcNb0L6tTYepJpE8WeZ5EjKHWuxAjjtDb2Fa44kMNLpz8s7HFjeUIhb1u1aPvjSXiVXKo94QGTn6Riu2AkE_tBdHPWZdoCM_QxCpcQfiO_BiGqMxZ6',
-    category: 'accessories',
-    sizes: []
-  },
-  {
-    id: 4,
-    name: 'Rolo de Liberação Miofascial Foam Roller',
-    price: 25.0,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAHulXjcDEJ-kw2h-0eBEqIjcEkYfVbiwSJ8Ahy0drj5gkPsDh0EEJ9oNZ_WCM8FBqtOLgjTBfYzaDK0vh__fpvVCoXXOLqShJN6oq_UeOEkQJUjRiGPgKCNx_0cUeBIfrHdyO5UaBUbtTDBYgAZxWYWfMIoM1CmuzcPQLxsHnLDSVqGKSecI4l8Q5rUiG0K5zKK7jAiKXmswsQXBp_6gBR803zxjcwostzXVbnwsZueYA63vG5FKMK',
-    category: 'accessories',
-    sizes: []
-  },
-  {
-    id: 5,
-    name: 'Camiseta Tech Dry-Fit Feminina',
-    price: 18.0,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBCkvSOO7DIj-oh3rZ8A--DB16B0Zz740lZzNmuQCe7bGVS7tNAkRmb6Vy1-oaQs74GwH77miy_u-8LpdysmOGR51ca9bJlIo8AP-VFSA2F82x3eic0wvHq9EjmwakEbqC2VsQKawKRSebgjaowUL3Z4NyV4vwQVi_sUvRRGcNovVjd2bZizKlKEznYoI0NLzTcG2leYiyku5yTH1Ukw4nvfkdXoYzr80KijO7dKJYoVjBCVXaDAxc-',
-    category: 'clothing',
-    sizes: ['P', 'M', 'G']
-  },
-  {
-    id: 6,
-    name: 'Anilha Olímpica Emborrachada',
-    price: 25.0,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAOoMnfUqMtzmNj_wRlyOcLDsi7Knr4BPTYv5T5cqsWzHyIvJW8Cz8iXhgpUD6c6szs-03UQucmCq2-b7kmLddadwpgYiu0hwOhvcRENaHJcWikWVg7etaRAW7FHOvBMNFkrCMmH8-S5GaMbTFfHGSF14q0ycAFskcMaM1uNplTuaQV2b10Ihe_Tab5FtWE3UldMLav80uotj0uTkEzAckr2gHIh1uhUV8jFY5tLebDTEYL4hJNInda',
-    category: 'accessories',
-    sizes: []
-  },
-  {
-    id: 7,
-    name: 'Camiseta Performance Treino - Black Edition',
-    price: 29.0,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDz0bczf620aJJuszATjsqJh-bMbQcymSdK1ZIESt95EnTx7aCPbVW_xsMX7WQLtU1QiozL58ILJxyW6tasASy_z7uMqISpHTd74HcINh1wpdrCJKgbjgCO0rqdRlD07UML9ttNHimYi7os8fRpj7V6RkyLeWWzf0ya1VJ3zkQuEaFVkVrajJl2389o9JKZHkZdPbu647PgaeWWecmjxWyrU_EyvEte4nDxqvQU8sejs3-ogeRsWVN7',
-    category: 'clothing',
-    sizes: ['P', 'M', 'G', 'GG']
-  },
-  {
-    id: 8,
-    name: 'Kit Super Bands de Alta Tensão',
-    price: 25.0,
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuASzpezlukin9jWLzLhUQl255DgzSV9CCiTztbJZpligVr1YISyKqgCuOzBsi6S2xf3MUoD4jEdQYlLB5z6WqPhOZdK2tO1m1Rm2GFf1E2_serB4k2v9zDETOKyOP9Pes9pCWEcNb0L6tTYepJpE8WeZ5EjKHWuxAjjtDb2Fa44kMNLpz8s7HFjeUIhb1u1aPvjSXiVXKo94QGTn6Riu2AkE_tBdHPWZdoCM_QxCpcQfiO_BiGqMxZ6',
-    category: 'accessories',
-    sizes: []
-  }
-])
-
-const selectedCategory = ref('all')
-const selectedSizes = ref<string[]>([])
-const minPrice = ref(0)
-const maxPrice = ref(100)
-const cartCount = ref(1)
-const toastMessage = ref('')
+const selectedCategory = ref('Todos')
+const search = ref('')
 
 const filteredProducts = computed(() => {
-  return allProducts.value.filter((product) => {
-    // Category filter
-    if (selectedCategory.value !== 'all' && product.category !== selectedCategory.value) {
-      return false
-    }
-    // Size filter
-    if (selectedSizes.value.length > 0 && product.sizes.length > 0) {
-      const hasSize = selectedSizes.value.some((size) => product.sizes.includes(size))
-      if (!hasSize) return false
-    }
-    // Price filter
-    if (product.price < minPrice.value || product.price > maxPrice.value) {
-      return false
-    }
-    return true
+  const query = search.value.trim().toLowerCase()
+
+  return products.filter((product) => {
+    const matchesCategory = selectedCategory.value === 'Todos' || product.category === selectedCategory.value.toLowerCase()
+    const haystack = `${product.name} ${product.description} ${product.category}`.toLowerCase()
+    const matchesSearch = !query || haystack.includes(query)
+
+    return matchesCategory && matchesSearch
   })
 })
 
-function handleAddToCart(product: ShopProduct) {
-  cartCount.value++
-  toastMessage.value = `"${product.name}" adicionado ao carrinho!`
-  setTimeout(() => {
-    toastMessage.value = ''
-  }, 3000)
+function formatPrice(product: { price: number | null; unit?: string }) {
+  if (product.price === null || product.price === undefined) {
+    return product.unit || 'Consultar preço'
+  }
+
+  return `R$ ${product.price.toFixed(2).replace('.', ',')}`
 }
 </script>
 
 <template>
-  <!-- BEGIN: Shop Section (#shop) -->
-  <section id="shop" class="py-20 bg-apex-bg text-apex-textPrimary">
-    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 mb-6">
-      <h2 class="text-3xl font-extrabold text-slate-800 tracking-wide uppercase">
-        Loja Virtual - Fitness Gear
-      </h2>
-      <p class="text-sm text-slate-500 mt-1">
-        Equipamentos e suplementação de alta performance para impulsionar seus treinos.
-      </p>
-    </div>
-
-    <!-- Main Container Card -->
-    <main
-      class="max-w-[1200px] mx-auto bg-white rounded-xl shadow-[0_4px_25px_rgba(0,0,0,0.06)] overflow-hidden border border-gray-100 flex flex-col min-h-[800px] mx-4 sm:mx-auto"
-    >
-      <!-- Shop Top Header -->
-      <ShopHeader
-        :cart-count="cartCount"
-        :active-category="selectedCategory"
-        @select-category="selectedCategory = $event"
-        @open-cart="toastMessage = `Seu carrinho contém ${cartCount} item(ns)`"
-      />
-
-      <!-- Content Area (Sidebar + Product Grid) -->
-      <div class="flex flex-col lg:flex-row flex-1 p-6 sm:p-8 gap-8">
-        <!-- Sidebar Filter -->
-        <ShopSidebar
-          v-model:selected-category="selectedCategory"
-          v-model:selected-sizes="selectedSizes"
-          v-model:min-price="minPrice"
-          v-model:max-price="maxPrice"
-        />
-
-        <!-- Product Grid -->
-        <ShopProductGrid
-          :products="filteredProducts"
-          @add-to-cart="handleAddToCart"
-        />
+  <section id="planos" class="bg-[#141414] px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-6xl">
+      <div class="mb-6 text-center">
+        <p class="text-xs font-bold uppercase tracking-[0.26em] text-neon">Planos e destaque</p>
+        <h2 class="mt-3 text-2xl font-black uppercase tracking-[-0.04em] text-white sm:text-3xl">
+          Produtos e planos que fazem sentido para a sua rotina
+        </h2>
       </div>
-    </main>
 
-    <!-- Toast Notification -->
-    <div
-      v-if="toastMessage"
-      class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3 rounded-lg shadow-2xl flex items-center gap-3 border border-apex-orange animate-bounce"
-    >
-      <i class="fa-solid fa-circle-check text-apex-orange text-lg"></i>
-      <span class="text-sm font-semibold">{{ toastMessage }}</span>
+      <div class="mb-5 overflow-x-auto pb-2">
+        <div class="flex min-w-max gap-2">
+          <button
+            v-for="category in productCategories"
+            :key="category"
+            type="button"
+            :class="[
+              'rounded-full border px-4 py-2 text-[10px] font-black uppercase tracking-[0.16em] transition',
+              selectedCategory === category
+                ? 'border-neon bg-neon text-black'
+                : 'border-white/10 bg-white/5 text-gray-200 hover:border-neon/50 hover:text-neon'
+            ]"
+            @click="selectedCategory = category"
+          >
+            {{ category }}
+          </button>
+        </div>
+      </div>
+
+      <div class="mb-6 flex justify-end">
+        <label class="relative block w-full max-w-md">
+          <span class="sr-only">Buscar</span>
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-base text-gray-400">search</span>
+          <input
+            v-model="search"
+            type="text"
+            placeholder="Buscar"
+            class="w-full rounded-full border border-white/10 bg-[#101010] py-3 pl-10 pr-4 text-sm text-white placeholder:text-gray-500 focus:border-neon focus:outline-none"
+          />
+        </label>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <article
+          v-for="product in filteredProducts"
+          :key="product.id"
+          class="overflow-hidden rounded-[26px] border border-white/10 bg-[#171717] shadow-[0_18px_40px_rgba(0,0,0,0.18)]"
+        >
+          <div class="relative h-48 overflow-hidden">
+            <img :src="product.image" :alt="product.name" class="h-full w-full object-cover" />
+            <span class="absolute left-3 top-3 rounded-full border border-neon/30 bg-[#111111]/80 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-neon">
+              {{ product.category }}
+            </span>
+          </div>
+
+          <div class="flex h-full flex-col p-4">
+            <h3 class="text-base font-black uppercase leading-snug text-white">{{ product.name }}</h3>
+            <p class="mt-2 text-sm leading-6 text-gray-300">{{ product.description }}</p>
+
+            <div class="mt-5 flex items-end justify-between gap-3">
+              <div>
+                <p class="text-xs uppercase tracking-[0.18em] text-gray-400">Preço</p>
+                <p class="text-lg font-black text-neon">{{ formatPrice(product) }}</p>
+              </div>
+
+              <a
+                :href="buildWhatsAppUrl('Olá, gostaria de saber mais sobre {produto}.', product.name)"
+                class="inline-flex rounded-full bg-neon px-3 py-2 text-[10px] font-black uppercase tracking-[0.14em] text-black transition hover:bg-[#99cc00]"
+              >
+                Falar no WhatsApp
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
-  <!-- END: Shop Section -->
 </template>

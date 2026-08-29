@@ -1,132 +1,46 @@
 <script setup lang="ts">
-import ServicesHero from './services/ServicesHero.vue'
-import ProgramCard from './services/ProgramCard.vue'
-import PricingCard from './services/PricingCard.vue'
-import ConsultationCta from './services/ConsultationCta.vue'
+import { buildWhatsAppUrl } from '~/data/config'
+import { services } from '~/data/services'
 
-const programs = [
-  {
-    icon: 'ondemand_video',
-    title: 'Treinamento Online',
-    features: [
-      'Planos personalizados via app',
-      'Suporte por chat 24/7',
-      'Vídeos demonstrativos',
-      'Análise de progresso mensal'
-    ]
-  },
-  {
-    icon: 'person_outline',
-    title: 'Consultoria VIP',
-    features: [
-      'Sessões 1-a-1 (presencial ou vídeo)',
-      'Plano nutricional integrado',
-      'Acompanhamento diário exclusivo',
-      'Ajustes ilimitados no programa'
-    ]
-  }
-]
-
-const pricingPlans = [
-  {
-    name: 'Mensal',
-    price: '350',
-    period: '/ mês',
-    features: [
-      'Treinamento Online',
-      'Suporte Básico',
-      'Acesso ao App'
-    ],
-    recommended: false,
-    buttonText: 'Comprar Agora',
-    buttonHref: '#'
-  },
-  {
-    name: 'Trimestral',
-    price: '900',
-    period: '/ total',
-    monthlyBreakdown: 'R$ 300/mês',
-    features: [
-      'Treinamento Online',
-      'Consultoria Nutricional',
-      'Suporte Prioritário',
-      'Desconto na Loja'
-    ],
-    recommended: true,
-    buttonText: 'Comprar Agora',
-    buttonHref: '#'
-  },
-  {
-    name: 'Semestral',
-    price: '1500',
-    period: '/ total',
-    monthlyBreakdown: 'R$ 250/mês',
-    features: [
-      'Consultoria VIP Completa',
-      'Sessões 1-a-1 Mensais',
-      'Suporte Exclusivo 24/7',
-      'Acesso a Workshops'
-    ],
-    recommended: false,
-    buttonText: 'Comprar Agora',
-    buttonHref: '#'
-  }
-]
+function formatServicePrice(price: number | null) {
+  return price === null ? 'Consultar preço' : `R$ ${price.toFixed(2).replace('.', ',')}`
+}
 </script>
 
 <template>
-  <!-- BEGIN: Services Section (#services) -->
-  <section id="services" class="bg-ep-black text-ep-text-light">
-    <!-- Hero Banner -->
-    <ServicesHero />
+  <section id="servicos" class="bg-[#111111] px-4 py-12 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-6xl">
+      <div class="mb-8 text-center">
+        <p class="text-xs font-bold uppercase tracking-[0.26em] text-neon">Modalidades</p>
+        <h2 class="mt-3 text-2xl font-black uppercase tracking-[-0.04em] text-white sm:text-3xl">
+          Fórmulas para evoluir com mais foco
+        </h2>
+      </div>
 
-    <!-- Programs Section -->
-    <div class="py-20 border-b border-gray-800">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl font-bold text-white uppercase tracking-wide">
-            Nossos Programas de Treinamento
-          </h2>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24">
-          <ProgramCard
-            v-for="(program, index) in programs"
-            :key="index"
-            :icon="program.icon"
-            :title="program.title"
-            :features="program.features"
-          />
-        </div>
+      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <article
+          v-for="service in services"
+          :key="service.id"
+          class="flex h-full flex-col rounded-[24px] border border-white/10 bg-[#171717] p-5 shadow-[0_18px_40px_rgba(0,0,0,0.18)]"
+        >
+          <span class="material-symbols-outlined mb-4 text-4xl text-neon">{{ service.icon }}</span>
+          <h3 class="text-lg font-black uppercase text-white">{{ service.name }}</h3>
+          <p class="mt-3 flex-1 text-sm leading-6 text-gray-300">
+            {{ service.description }}
+          </p>
+
+          <p class="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-neon">
+            {{ formatServicePrice(service.price) }}
+          </p>
+
+          <a
+            :href="buildWhatsAppUrl('Olá, gostaria de saber mais sobre ' + service.name + '.', service.name)"
+            class="mt-5 inline-flex w-fit rounded-full border border-neon/40 bg-neon/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.16em] text-neon transition hover:bg-neon hover:text-black"
+          >
+            Falar no WhatsApp
+          </a>
+        </article>
       </div>
     </div>
-
-    <!-- Pricing Section -->
-    <div class="bg-ep-dark-gray py-20">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl font-bold text-white uppercase tracking-wide">
-            Planos de Investimento
-          </h2>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center max-w-5xl mx-auto">
-          <PricingCard
-            v-for="(plan, index) in pricingPlans"
-            :key="index"
-            :name="plan.name"
-            :price="plan.price"
-            :period="plan.period"
-            :monthly-breakdown="plan.monthlyBreakdown"
-            :features="plan.features"
-            :recommended="plan.recommended"
-            :button-text="plan.buttonText"
-            :button-href="plan.buttonHref"
-          />
-        </div>
-      </div>
-    </div>
-
-    <!-- Testimonial and Free Consultation CTA -->
-    <ConsultationCta />
   </section>
-  <!-- END: Services Section -->
 </template>
